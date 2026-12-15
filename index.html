@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Evaluator & Complexity Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Evaluador de Código IA (RLHF Tool)</h1>
+            <p>Analiza rendimiento, detecta malas prácticas y valida casos límite en funciones JS.</p>
+        </header>
+
+        <main>
+            <section class="editor-section">
+                <div class="controls">
+                    <label for="preset-select">Cargar ejemplo:</label>
+                    <select id="preset-select">
+                        <option value="buggy">Código IA con Bug (Bucle infinito / Edge case)</option>
+                        <option value="inefficient">Código IA Ineficiente (O(n²))</option>
+                        <option value="optimal">Código Optimizado (O(n))</option>
+                    </select>
+                    <button id="run-btn">Ejecutar Auditoría</button>
+                </div>
+
+                <textarea id="code-input" spellcheck="false"></textarea>
+            </section>
+
+            <section class="results-section">
+                <h2>Resultados de la Evaluación</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="label">Tiempo de Ejecución</span>
+                        <span id="exec-time" class="value">-</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="label">Complejidad Estimada</span>
+                        <span id="complexity" class="value">-</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="label">Estado de Tests</span>
+                        <span id="test-status" class="value">-</span>
+                    </div>
+                </div>
+
+                <div class="audit-log">
+                    <h3>Informe Técnico de Calidad</h3>
+                    <ul id="feedback-list">
+                        <li>Pulsa "Ejecutar Auditoría" para analizar el snippet.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
